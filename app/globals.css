@@ -1,0 +1,268 @@
+@import "tailwindcss";
+@import "@heroui/styles"; 
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--bg-card);
+  --color-card-foreground: var(--text-primary);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-foreground);
+  --color-muted: var(--bg-surface-hover);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+}
+
+/*
+ * Hero Ui Theme Customization
+ * Add this to your global.css after importing @heroui/styles
+ * Only includes variables users need to customize
+ * @see https://heroui.com/docs/react/getting-started/theming
+ */
+
+:root,
+.light,
+.default,
+[data-theme="light"],
+[data-theme="default"] {
+  /* Theme Colors (White - Default) */
+  --bg-page: #FFFFFF;
+  --bg-surface: #F5F7F4;
+  --bg-card: #FFFFFF;
+  --bg-surface-hover: #EBEEE9;
+  --bg-input: #F2F4F0;
+  --border-subtle: #E3E7E1;
+  --text-primary: #151D17;
+  --text-secondary: #58635A;
+  --bg-accent: #1A472A;
+
+  --accent: #1A472A;
+  --accent-foreground: #FFFFFF;
+  --background: #FFFFFF;
+  --border: #D6DDD4;
+  --danger: oklch(65.32% 0.2335 25.74);
+  --danger-foreground: #FFFFFF;
+  --default: #F5F7F4;
+  --default-foreground: #151D17;
+  --field-background: #F2F4F0;
+  --field-border: #E3E7E1;
+  --field-foreground: #151D17;
+  --field-placeholder: #58635A;
+  --focus: #1A472A;
+  --foreground: #151D17;
+  --muted: #58635A;
+  --overlay: #FFFFFF;
+  --overlay-foreground: #151D17;
+  --scrollbar: #E3E7E1;
+  --segment: #FFFFFF;
+  --segment-foreground: #151D17;
+  --separator: #E3E7E1;
+  --success: oklch(73.29% 0.1941 150.81);
+  --success-foreground: #151D17;
+  --surface: #FFFFFF;
+  --surface-foreground: #151D17;
+  --surface-secondary: #F5F7F4;
+  --surface-secondary-foreground: #151D17;
+  --surface-tertiary: #EBEEE9;
+  --surface-tertiary-foreground: #151D17;
+  --warning: oklch(78.19% 0.1590 72.33);
+  --warning-foreground: #151D17;
+
+  /* Border Radius */
+  --radius: 0.5rem;
+  --field-radius: 0.75rem;
+
+  /* Font Family */
+  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Theme Colors (Black - Dark) */
+  --bg-page: #161714;
+  --bg-surface: #21221E;
+  --bg-card: #21221E;
+  --bg-surface-hover: #2A2C27;
+  --bg-input: #262823;
+  --border-subtle: #343630;
+  --text-primary: #B5B8AD;
+  --text-secondary: #7E8276;
+  --bg-accent: #97A288;
+
+  --accent: #97A288;
+  --accent-foreground: #161714;
+  --background: #161714;
+  --border: #343630;
+  --danger: oklch(59.40% 0.1973 24.63);
+  --danger-foreground: #EAE3DF;
+  --default: #21221E;
+  --default-foreground: #B5B8AD;
+  --field-background: #262823;
+  --field-border: #343630;
+  --field-foreground: #B5B8AD;
+  --field-placeholder: #7E8276;
+  --focus: #97A288;
+  --foreground: #B5B8AD;
+  --muted: #7E8276;
+  --overlay: #21221E;
+  --overlay-foreground: #B5B8AD;
+  --scrollbar: #343630;
+  --segment: #2A2C27;
+  --segment-foreground: #B5B8AD;
+  --separator: #343630;
+  --success: oklch(73.29% 0.1941 150.81);
+  --success-foreground: #161714;
+  --surface: #21221E;
+  --surface-foreground: #B5B8AD;
+  --surface-secondary: #21221E;
+  --surface-secondary-foreground: #B5B8AD;
+  --surface-tertiary: #2A2C27;
+  --surface-tertiary-foreground: #B5B8AD;
+  --warning: oklch(82.03% 0.1392 76.34);
+  --warning-foreground: #161714;
+}
+
+.plum,
+[data-theme="plum"] {
+  color-scheme: dark;
+  /* Theme Colors (Purple - Dark Plum) */
+  --bg-page: #1C0D12;
+  --bg-surface: #25151B;
+  --bg-card: #25151B;
+  --bg-surface-hover: #301B23;
+  --bg-input: #201217;
+  --border-subtle: #3B242D;
+  --text-primary: #EAE3DF;
+  --text-secondary: #A9979E;
+  --bg-accent: #C9C3B8;
+
+  --accent: #C9C3B8;
+  --accent-foreground: #1C0D12;
+  --background: #1C0D12;
+  --border: #3B242D;
+  --danger: oklch(59.40% 0.1973 24.63);
+  --danger-foreground: #EAE3DF;
+  --default: #25151B;
+  --default-foreground: #EAE3DF;
+  --field-background: #201217;
+  --field-border: #3B242D;
+  --field-foreground: #EAE3DF;
+  --field-placeholder: #A9979E;
+  --focus: #C9C3B8;
+  --foreground: #EAE3DF;
+  --muted: #A9979E;
+  --overlay: #25151B;
+  --overlay-foreground: #EAE3DF;
+  --scrollbar: #3B242D;
+  --segment: #301B23;
+  --segment-foreground: #EAE3DF;
+  --separator: #3B242D;
+  --success: oklch(73.29% 0.1941 150.81);
+  --success-foreground: #1C0D12;
+  --surface: #25151B;
+  --surface-foreground: #EAE3DF;
+  --surface-secondary: #25151B;
+  --surface-secondary-foreground: #EAE3DF;
+  --surface-tertiary: #301B23;
+  --surface-tertiary-foreground: #EAE3DF;
+  --warning: oklch(82.03% 0.1392 76.34);
+  --warning-foreground: #1C0D12;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    zoom: 0.95;
+    background-color: var(--background);
+    background-image:
+      radial-gradient(at 15% 15%, color-mix(in srgb, var(--accent) 14%, transparent) 0px, transparent 50%),
+      radial-gradient(at 85% 25%, color-mix(in srgb, var(--accent) 9%, transparent) 0px, transparent 55%),
+      radial-gradient(at 50% 85%, color-mix(in srgb, var(--accent) 11%, transparent) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--foreground);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+    font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Glass effects */
+.glass {
+  background-color: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 0.2s ease;
+}
+
+.glass-dark {
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.section-padding {
+  padding: 5rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 5rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding: 5rem 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-padding {
+    padding: 5rem 3.5rem;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+.detail-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-secondary) 40%, transparent);
+  border-radius: 9999px;
+  transition: background-color 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-secondary) 65%, transparent);
+}
+
