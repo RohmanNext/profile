@@ -13,7 +13,12 @@ interface ProjectDetailModalProps {
 
 const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ onClose, project }) => {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center backdrop-blur-sm p-6 bg-background/60 overflow-y-auto">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-modal-title"
+      className="fixed inset-0 z-[100] flex items-center justify-center backdrop-blur-sm p-6 bg-background/60 overflow-y-auto"
+    >
       <motion.div
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -21,17 +26,22 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ onClose, projec
         className="glass backdrop-blur-sm p-6 md:p-10 rounded-4xl max-w-xl w-full relative shadow-2xl"
       >
         <button
+          type="button"
+          aria-label="Close project details"
           onClick={onClose}
           className="absolute top-9 right-9 p-2 hover:bg-white/10 rounded-full transition-colors text-muted-foreground hover:text-foreground cursor-pointer"
         >
-          <FiX size={18} />
+          <FiX size={18} aria-hidden="true" />
         </button>
 
         <div className="text-center space-y-2 mb-8">
-          <h2 className="text-xl md:text-2xl font-medium text-foreground">
+          <h2
+            id="project-modal-title"
+            className="text-xl md:text-2xl font-medium text-foreground"
+          >
             {project.title}
           </h2>
-          <p className="text-foreground/70 text-[10px] uppercase tracking-[0.2em] font-semibold">Fitur</p>
+          <p className="text-foreground/70 text-[10px] uppercase tracking-[0.2em] font-semibold">Features</p>
           <div className="w-12 h-1 bg-primary/40 mx-auto rounded-full mt-4" />
         </div>
 

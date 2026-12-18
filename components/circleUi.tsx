@@ -22,7 +22,7 @@ const CircleUi: React.FC<CircleUiProps> = ({
     largeCircle ? "w-48 h-48" : "w-32 h-32"
   }`}
 >
-  <svg className="absolute w-full h-full" viewBox="0 0 100 100">
+  <svg className="absolute w-full h-full" viewBox="0 0 100 100" aria-hidden="true">
     <path
       id="circlePath"
       d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"

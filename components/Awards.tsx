@@ -48,10 +48,11 @@ const Awards: React.FC = () => {
               <Alert.Indicator className="top-0.5 right-1" style={{ fontSize: '12px' }}/>
               <Alert.Content>
                 <Alert.Title className="font-light" style={{ fontSize: '12px' }}>
-                  Maaf, privasi. File tidak bisa diakses.
+                  Sorry, this file is private and cannot be accessed.
                 </Alert.Title>
               </Alert.Content>
               <CloseButton
+                aria-label="Close notification"
                 onClick={() => setShowAlert(false)}
                 className="glass hover:!bg-white/10 backdrop-blur-[8px] text-foreground top-0.5 left-0.5"
               />

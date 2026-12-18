@@ -47,12 +47,17 @@ const VerticalNav: React.FC = () => {
   };
 
   return (
-    <div className="fixed left-6 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col items-center gap-8">
+    <nav
+      aria-label="Section navigation"
+      className="fixed left-6 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col items-center gap-8"
+    >
       <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-border -z-10" />
 
       {SECTIONS.map((section) => (
         <button
           key={section.id}
+          type="button"
+          aria-label={section.label}
           onClick={() => scrollTo(section.id)}
           className="group relative flex items-center"
         >
@@ -75,7 +80,7 @@ const VerticalNav: React.FC = () => {
           </span>
         </button>
       ))}
-    </div>
+    </nav>
   );
 };
 

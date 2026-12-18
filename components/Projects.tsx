@@ -1,13 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "motion/react";
 import { PROJECTS } from "../lib/object/constants";
 import { FiGithub, FiArrowUpRight, FiInfo } from "react-icons/fi";
-import ProjectDetailModal from "./ProjectDetailModal";
 import { Project } from "../lib/types";
 
 import Image from "next/image";
+
+const ProjectDetailModal = dynamic(() => import("./ProjectDetailModal"), {
+  ssr: false,
+});
 
 const PROJECT_ORDER = [
   "RobinCreator",
@@ -64,7 +68,6 @@ const Projects: React.FC = () => {
                 src={project.image}
                 alt={project.title}
                 fill
-                unoptimized
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 referrerPolicy="no-referrer"
@@ -76,18 +79,20 @@ const Projects: React.FC = () => {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`View ${project.title} source code`}
                     className="p-2 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-colors"
                   >
-                    <FiGithub size={14} />
+                    <FiGithub size={14} aria-hidden="true" />
                   </a>
                 )}
                 <a
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Visit ${project.title} live demo`}
                   className="p-2 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-colors"
                 >
-                  <FiArrowUpRight size={14} />
+                  <FiArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
             </div>

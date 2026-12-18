@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "motion/react";
+import dynamic from "next/dynamic";
 import {
   Home,
   User,
@@ -9,7 +10,8 @@ import {
   Mail,
   Settings as SettingsIcon,
 } from "lucide-react";
-import Window from "./Window";
+
+const Window = dynamic(() => import("./Window"), { ssr: false });
 
 const NAV_ITEMS = [
   { id: "home", icon: Home, label: "Home" },
@@ -32,10 +34,15 @@ const Navbar: React.FC = () => {
 
   return (
     <>
-      <nav className="fixed bottom-8 left-1/2 -translate-x-1/2 md:top-6 md:bottom-auto z-50 flex items-center gap-1 p-2 px-2.5 bg-background/60 backdrop-blur-[8px] rounded-full border border-border">
+      <nav
+        aria-label="Primary navigation"
+        className="fixed bottom-8 left-1/2 -translate-x-1/2 md:top-6 md:bottom-auto z-50 flex items-center gap-1 p-2 px-2.5 bg-background/60 backdrop-blur-[8px] rounded-full border border-border"
+      >
         {NAV_ITEMS.map((item) => (
           <button
             key={item.id}
+            type="button"
+            aria-label={item.label}
             onClick={() => scrollToSection(item.id)}
 className={`px-4 py-2.5 rounded-full transition-all duration-300 group relative flex items-center gap-2 cursor-pointer ${
   active === item.id
@@ -43,7 +50,7 @@ className={`px-4 py-2.5 rounded-full transition-all duration-300 group relative 
     : "text-muted-foreground hover:bg-default hover:text-foreground"
 }`}
           >
-            <item.icon size={18} strokeWidth={active === item.id ? 2.5 : 2} className="md:hidden" />
+            <item.icon size={18} strokeWidth={active === item.id ? 2.5 : 2} className="md:hidden" aria-hidden="true" />
             <span
 className={`text-xs font-medium uppercase tracking-wider hidden md:block ${
   active === item.id
@@ -64,6 +71,9 @@ className={`text-xs font-medium uppercase tracking-wider hidden md:block ${
         ))}
         <div className="w-[0.5px] h-6 mx-2 bg-border" />
         <button
+          type="button"
+          aria-label="Open theme settings"
+          aria-expanded={isSettingsOpen}
           onClick={() => setIsSettingsOpen(true)}
 className={`p-2.5 rounded-full transition-all duration-300 group relative flex items-center justify-center cursor-pointer ${
   isSettingsOpen
@@ -71,7 +81,7 @@ className={`p-2.5 rounded-full transition-all duration-300 group relative flex i
     : "text-muted-foreground hover:bg-default hover:text-foreground"
 }`}
         >
-          <SettingsIcon size={18} strokeWidth={isSettingsOpen ? 2.5 : 2} />
+          <SettingsIcon size={18} strokeWidth={isSettingsOpen ? 2.5 : 2} aria-hidden="true" />
           {isSettingsOpen && (
             <motion.div
               layoutId="activeNav"
@@ -82,10 +92,12 @@ className={`p-2.5 rounded-full transition-all duration-300 group relative flex i
         </button>
       </nav>
 
-      <Window
-        isOpen={isSettingsOpen}
-        onClose={() => setIsSettingsOpen(false)}
-      />
+      {isSettingsOpen && (
+        <Window
+          isOpen={isSettingsOpen}
+          onClose={() => setIsSettingsOpen(false)}
+        />
+      )}
     </>
   );
 };

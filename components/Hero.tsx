@@ -20,9 +20,9 @@ const Hero: React.FC = () => {
       <div className="max-w-2xl w-full space-y-6">
         {/* Profile Image */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.35 }}
           className="relative mx-auto w-28 h-28 md:w-40 md:h-40"
         >
           <div className="absolute inset-0 rounded-full border-2 border-primary" />
@@ -32,8 +32,10 @@ const Hero: React.FC = () => {
               alt="Muhammad Rachman"
               width={160}
               height={160}
+              sizes="(max-width: 768px) 112px, 160px"
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"
+              fetchPriority="high"
               priority
             />
           </div>
@@ -42,30 +44,30 @@ const Hero: React.FC = () => {
         {/* Name and Title */}
         <div className="space-y-3">
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            transition={{ duration: 0.3 }}
             className="text-2xl md:text-4xl font-medium tracking-tighter text-foreground"
           >
             Muhammad Rachman
           </motion.h1>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
+            transition={{ duration: 0.3 }}
             className="flex items-center justify-center gap-2 text-primary font-medium"
           >
-            <FiBriefcase size={14} />
+            <FiBriefcase size={14} aria-hidden="true" />
             <span className="text-[10px] md:text-xs tracking-[0.2em] uppercase">
               Fullstack Web Developer
             </span>
           </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
+            transition={{ duration: 0.3 }}
             className="text-foreground/70 max-w-md mx-auto leading-relaxed text-[10px] md:text-xs"
           >
             Building modern web applications that are responsive, efficient, and
@@ -75,13 +77,14 @@ const Hero: React.FC = () => {
 
         {/* Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
+          transition={{ duration: 0.3 }}
           className="flex flex-col items-center gap-3"
         >
           <div className="flex flex-wrap justify-center gap-2">
             <button
+              type="button"
               onClick={() =>
                 document
                   .getElementById("experience")
@@ -89,7 +92,7 @@ const Hero: React.FC = () => {
               }
               className="flex items-center gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-full text-[11px] font-medium transition-all shadow-lg shadow-primary/20 cursor-pointer"
             >
-              <FiGrid size={13} />
+              <FiGrid size={13} aria-hidden="true" />
               My Project
             </button>
             <Link
@@ -101,6 +104,7 @@ const Hero: React.FC = () => {
           </div>
 
           <button
+            type="button"
             onClick={() =>
               document
                 .getElementById("contact")
@@ -108,34 +112,44 @@ const Hero: React.FC = () => {
             }
             className="flex items-center gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-2 rounded-full text-[11px] font-medium transition-all shadow-lg shadow-primary/20 cursor-pointer"
           >
-            <FiMail size={13} />
+            <FiMail size={13} aria-hidden="true" />
             Contact Me
           </button>
         </motion.div>
 
         {/* Social Links */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
+          transition={{ duration: 0.3 }}
           className="flex items-center justify-center gap-3 pt-1"
         >
           {[
-            { icon: FiGithub, href: "https://github.com/RohmanNext" },
+            {
+              icon: FiGithub,
+              href: "https://github.com/RohmanNext",
+              label: "GitHub Profile",
+            },
             {
               icon: FiLinkedin,
               href: "https://www.linkedin.com/in/muhammad-rachman-12a556423/",
+              label: "LinkedIn Profile",
             },
-            { icon: FiGlobe, href: "https://rohman-profile.vercel.app" },
+            {
+              icon: FiGlobe,
+              href: "https://rohman-profile.vercel.app",
+              label: "Portfolio Website",
+            },
           ].map((social, idx) => (
             <a
               key={idx}
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={social.label}
               className="p-2.5 bg-card hover:bg-primary/20 text-primary rounded-full transition-all duration-300 border border-border shadow-lg"
             >
-              <social.icon size={16} />
+              <social.icon size={16} aria-hidden="true" />
             </a>
           ))}
         </motion.div>

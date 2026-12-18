@@ -1,14 +1,31 @@
 import type {NextConfig} from 'next';
 import path from 'path';
 
+const appHost = (() => {
+  try {
+    return process.env.APP_URL ? [new URL(process.env.APP_URL).hostname] : [];
+  } catch {
+    return [];
+  }
+})();
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  allowedDevOrigins: [
+    '**.run.app',
+    '**.aistudio.google.com',
+    'aistudio.google.com',
+    '**.usercontent.goog',
+    '**.googleusercontent.com',
+    ...appHost,
+  ],
   outputFileTracingRoot: path.join(__dirname),
   typescript: {
     ignoreBuildErrors: false,
   },
-  // Allow access to remote image placeholder.
+  // Allow access to remote image placeholder and enable modern image formats.
   images: {
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
         protocol: 'https',
@@ -17,6 +34,24 @@ const nextConfig: NextConfig = {
         pathname: '/**', // This allows any path under the hostname
       },
     ],
+  },
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'react-icons', 'motion'],
+  },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          {key: 'X-Content-Type-Options', value: 'nosniff'},
+          {key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin'},
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=()',
+          },
+        ],
+      },
+    ];
   },
   output: 'standalone',
   transpilePackages: ['motion'],

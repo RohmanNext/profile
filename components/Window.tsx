@@ -17,7 +17,12 @@ const Window: React.FC<WindowProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-background/80 backdrop-blur-sm">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="theme-settings-title"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-background/80 backdrop-blur-sm"
+    >
       <motion.div
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -25,14 +30,19 @@ const Window: React.FC<WindowProps> = ({ isOpen, onClose }) => {
         className="glass backdrop-sm p-6 sm:p-8 md:p-10 rounded-[20px] sm:rounded-[30px] md:rounded-[40px] max-w-[90vw] sm:max-w-xl w-full relative shadow-2xl"
       >
         <button
+          type="button"
+          aria-label="Close theme settings"
           onClick={onClose}
           className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2 hover:bg-white/10 rounded-full transition-colors text-muted-foreground hover:text-foreground cursor-pointer"
         >
-          <FiX size={18} />
+          <FiX size={18} aria-hidden="true" />
         </button>
 
         <div className="text-center space-y-2 mb-6 sm:mb-8">
-          <h2 className="text-lg sm:text-xl md:text-2xl font-medium text-foreground">
+          <h2
+            id="theme-settings-title"
+            className="text-lg sm:text-xl md:text-2xl font-medium text-foreground"
+          >
             Theme Settings
           </h2>
           <div className="w-10 h-1 sm:w-12 sm:h-1 bg-primary/40 mx-auto rounded-full mt-3 sm:mt-4" />

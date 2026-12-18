@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import axios from "axios";
 import { motion, AnimatePresence } from "motion/react";
 import {
   FiMail,
@@ -46,20 +45,32 @@ const Contact: React.FC = () => {
     setStatus(null);
 
     try {
-      const { data: result } = await axios.post("/api/contact", data);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const result = await response.json().catch(() => ({}));
 
-      setStatus({ type: "success", message: "Success, send message" });
-      reset();
-    } catch (error: any) {
-      const result = error.response?.data;
-      if (result?.error === "Owner email missing") {
-        setStatus({ type: "error", message: "Error, owner email missing" });
-      } else {
-        setStatus({
-          type: "error",
-          message: result?.error || "Failed to send message",
-        });
+      if (!response.ok) {
+        if (result?.error === "Owner email missing") {
+          setStatus({ type: "error", message: "Error, owner email missing" });
+        } else {
+          setStatus({
+            type: "error",
+            message: result?.error || "Failed to send message",
+          });
+        }
+        return;
       }
+
+      setStatus({ type: "success", message: "Success, message sent" });
+      reset();
+    } catch {
+      setStatus({
+        type: "error",
+        message: "Failed to send message",
+      });
     } finally {
       setIsSubmitting(false);
       setTimeout(() => setStatus(null), 5000);
@@ -97,10 +108,11 @@ const Contact: React.FC = () => {
               <Alert.Indicator />
               <Alert.Content>
                 <Alert.Title className="">
-                  Maaf, privasi. File tidak bisa diakses.
+                  {status.message}
                 </Alert.Title>
               </Alert.Content>
               <CloseButton
+                aria-label="Close notification"
                 onClick={() => setStatus(null)}
                 className={"bg-red-900/10 glass text-foreground"}
               />
@@ -127,10 +139,16 @@ const Contact: React.FC = () => {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <div className="text-[9px] font-medium uppercase tracking-[0.2em] text-foreground/80 ml-1 mb-1">
+                <label
+                  htmlFor="contact-name"
+                  className="block text-[9px] font-medium uppercase tracking-[0.2em] text-foreground/80 ml-1 mb-1"
+                >
                   Name
-                </div>
+                </label>
                 <input
+                  id="contact-name"
+                  type="text"
+                  autoComplete="name"
                   {...register("name")}
                   placeholder="Your name"
                   className="w-full bg-[var(--bg-input)] border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-foreground/40 text-sm"
@@ -143,10 +161,16 @@ const Contact: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <div className="text-[9px] font-medium uppercase tracking-[0.2em] text-foreground/80 ml-1 mb-1">
+                <label
+                  htmlFor="contact-email"
+                  className="block text-[9px] font-medium uppercase tracking-[0.2em] text-foreground/80 ml-1 mb-1"
+                >
                   Email
-                </div>
+                </label>
                 <input
+                  id="contact-email"
+                  type="email"
+                  autoComplete="email"
                   {...register("email")}
                   placeholder="your@example.com"
                   className="w-full bg-[var(--bg-input)] border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-foreground/40 text-sm"
@@ -160,10 +184,14 @@ const Contact: React.FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <div className="text-[9px] font-medium uppercase tracking-[0.2em] text-foreground/80 ml-1 mb-1">
+              <label
+                htmlFor="contact-message"
+                className="block text-[9px] font-medium uppercase tracking-[0.2em] text-foreground/80 ml-1 mb-1"
+              >
                 Message
-              </div>
+              </label>
               <textarea
+                id="contact-message"
                 {...register("message")}
                 placeholder="Your message..."
                 rows={7}
@@ -263,25 +291,28 @@ const Contact: React.FC = () => {
                 href="https://github.com/RohmanNext"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GitHub Profile"
                 className="p-3 bg-card hover:bg-primary hover:text-primary-foreground rounded-full transition-all duration-500 border border-border shadow-xl"
               >
-                <FiGithub size={16} />
+                <FiGithub size={16} aria-hidden="true" />
               </a>
               <a
                 href="https://www.linkedin.com/in/muhammad-rachman-7b61b3276/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
                 className="p-3 bg-card hover:bg-primary hover:text-primary-foreground rounded-full transition-all duration-500 border border-border shadow-xl"
               >
-                <FiLinkedin size={16} />
+                <FiLinkedin size={16} aria-hidden="true" />
               </a>
               <a
                 href="https://rohman-profile.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Portfolio Website"
                 className="p-3 bg-card hover:bg-primary hover:text-primary-foreground rounded-full transition-all duration-500 border border-border shadow-xl"
               >
-                <FiGlobe size={16} />
+                <FiGlobe size={16} aria-hidden="true" />
               </a>
             </div>
           </motion.div>
