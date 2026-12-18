@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
     title: "Movie next",
     description:
       "A high-fidelity Movie next featuring movie browsing, trailers, and a responsive user interface.",
-    image: "https://picsum.photos/seed/movie-next/800/600",
+    image: "/images/movie-next.webp",
     tags: ["Testing Project", "Next.js", "Express.js"],
     githubUrl: "https://github.com/RohmanNext/movie-next",
     demoUrl: "https://hallo-4672.my.id",
@@ -179,7 +179,7 @@ export const PROJECTS: Project[] = [
     title: "Sleep Penginapan",
     description:
       "A hotel booking and management system for accommodation reservations with modern features.",
-    image: "https://picsum.photos/seed/sleep-penginapan/800/600",
+    image: "/images/sleep-penginapan.webp",
     tags: ["Testing Project", "Next.js", "Express.js"],
     githubUrl: "https://github.com/RohmanNext/sleep-penginapan",
     demoUrl: "https://486-penginapan.my.id",
@@ -313,7 +313,7 @@ export const PROJECTS: Project[] = [
     title: "Evently Cms",
     description:
       "A comprehensive event management system with a powerful CMS for organizing and tracking events.",
-    image: "https://picsum.photos/seed/evently-cms/800/600",
+    image: "/images/evently-cms.webp",
     tags: ["Testing Project", "Next.js"],
     githubUrl: "https://github.com/RohmanNext/EventlyCms",
     demoUrl: "https://evently-cms.vercel.app",
@@ -386,7 +386,7 @@ export const PROJECTS: Project[] = [
     title: "To Do",
     description:
       "A simple and modern ToDo List app for managing daily tasks with a clean Ui and smooth user experience.",
-    image: "https://picsum.photos/seed/todo-app/800/600",
+    image: "/images/todo-app.webp",
     tags: ["Testing Project", "React.js"],
     githubUrl: "https://github.com/RohmanNext/ToDo",
     demoUrl: "https://rohman-to-do.vercel.app/",
@@ -416,7 +416,7 @@ export const PROJECTS: Project[] = [
     title: "Rohman Shop",
     description:
       "A modern e-commerce web application with product catalog, cart management, and a clean storefront UI.",
-    image: "https://picsum.photos/seed/rohman-shop/800/600",
+    image: "/images/rohman-shop.webp",
     tags: ["Testing Project", "Next.js", "Express.js"],
     githubUrl: "https://github.com/RohmanNext/rohman-shop",
     demoUrl: "https://rohman-shop.vercel.app/",
@@ -450,7 +450,7 @@ export const PROJECTS: Project[] = [
     title: "RobinCreator",
     description:
       "A multi-chain Web3 token launch and management platform supporting 18 EVM networks with real-time wallet detection.",
-    image: "https://picsum.photos/seed/robin-creator/800/600",
+    image: "/images/robin-creator.webp",
     tags: ["Real Project", "Next.js", "Express.js"],
     githubUrl: "https://github.com/RohmanNext/robin-creator",
     demoUrl: "https://robincreator.xyz",
@@ -490,7 +490,7 @@ export const PROJECTS: Project[] = [
     title: "Profile",
     description:
       "A minimalist glassmorphism portfolio website showcasing projects, skills, experience, and interactive CV export.",
-    image: "https://picsum.photos/seed/rohman-profile/800/600",
+    image: "/images/rohman-profile.webp",
     tags: ["Testing Project", "Next.js"],
     githubUrl: "https://github.com/RohmanNext/profile",
     demoUrl: "https://rohman-profile.vercel.app/",
@@ -531,7 +531,7 @@ export const PROJECTS: Project[] = [
     title: "Triton Token",
     description:
       "A Web3 token ecosystem platform featuring tokenomics overview, staking, and decentralized governance.",
-    image: "https://picsum.photos/seed/triton-token/800/600",
+    image: "/images/triton-token.webp",
     tags: ["Real Project", "Next.js"],
     githubUrl: "https://github.com/RohmanNext/triton-token",
     demoUrl: "https://triton-orbit.vercel.app/",
@@ -610,14 +610,14 @@ export const AWARDS = [
     title: "Harisenin Bootcamp Graduation Certificate",
     description:
       "Graduation award as proof of completing the Fullstack Developer program.",
-    image: "https://picsum.photos/seed/harisenin/800/600",
+    image: "/images/harisenin-cert.webp",
     link: "https://drive.google.com/drive/folders/your-cert-folder",
   },
   {
     title: "Purwadhika Bootcamp Graduation Certificate",
     description:
       "Graduation award as proof of completing the learning program.",
-    image: "https://picsum.photos/seed/cert/800/600",
+    image: "/images/purwadhika-cert.webp",
     link: "https://drive.google.com/drive/folders/your-cert-folder",
   },
 ];

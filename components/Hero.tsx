@@ -44,6 +44,7 @@ const Hero: React.FC = () => {
               height={160}
               sizes="160px"
               className="w-full h-full object-cover"
+              decoding="sync"
               fetchPriority="high"
               priority
             />

@@ -88,6 +88,19 @@ const CustomCursor: React.FC = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (isVisible && spotlightRef.current) {
+      spotlightRef.current.style.setProperty(
+        "--cursor-x",
+        `${currentPosRef.current.x}px`
+      );
+      spotlightRef.current.style.setProperty(
+        "--cursor-y",
+        `${currentPosRef.current.y}px`
+      );
+    }
+  }, [isVisible]);
+
   if (!isVisible) return null;
 
   return (
@@ -95,14 +108,10 @@ const CustomCursor: React.FC = () => {
       ref={spotlightRef}
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 opacity-100"
-      style={
-        {
-          "--cursor-x": `${currentPosRef.current.x}px`,
-          "--cursor-y": `${currentPosRef.current.y}px`,
-          background:
-            "radial-gradient(140px circle at var(--cursor-x, -100px) var(--cursor-y, -100px), color-mix(in srgb, var(--accent) 4.5%, transparent), transparent 65%)",
-        } as React.CSSProperties
-      }
+      style={{
+        background:
+          "radial-gradient(140px circle at var(--cursor-x, -100px) var(--cursor-y, -100px), color-mix(in srgb, var(--accent) 4.5%, transparent), transparent 65%)",
+      }}
     />
   );
 };

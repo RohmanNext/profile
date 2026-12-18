@@ -1,6 +1,6 @@
 import React from "react";
 import { AWARDS } from "../lib/object/constants";
-import Image from "next/image";
+import LazyImage from "./LazyImage";
 import AwardTrigger from "./AwardTrigger";
 
 const Awards: React.FC = () => {
@@ -22,13 +22,11 @@ const Awards: React.FC = () => {
             className="glass rounded-2xl overflow-hidden group hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 w-full sm:w-[calc(50%-12px)] max-w-[260px]"
           >
             <div className="relative h-44 overflow-hidden">
-              <Image
+              <LazyImage
                 src={award.image}
                 alt={award.title}
-                fill
                 sizes="260px"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-primary/10 pointer-events-none" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
