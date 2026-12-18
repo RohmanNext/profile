@@ -38,9 +38,7 @@ const Home: React.FC = () => {
 
           <div id="experience" className="pt-16">
             <div className="max-w-7xl mx-auto space-y-0">
-              <div className="defer-section">
-                <Experience />
-              </div>
+              <Experience />
 
               <div id="projects" className="space-y-0 pt-8">
                 <Projects />

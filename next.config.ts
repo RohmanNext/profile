@@ -11,7 +11,6 @@ const appHost = (() => {
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  poweredByHeader: false,
   allowedDevOrigins: [
     '**.run.app',
     '**.aistudio.google.com',
@@ -31,23 +30,10 @@ const nextConfig: NextConfig = {
     imageSizes: [64, 128, 256, 384],
   },
   experimental: {
-    inlineCss: true,
     optimizePackageImports: ['lucide-react', 'react-icons'],
   },
   async headers() {
     return [
-      {
-        source: '/images/:path*',
-        headers: [
-          {key: 'Cache-Control', value: 'public, max-age=31536000, immutable'},
-        ],
-      },
-      {
-        source: '/:asset(avatar|noise).webp',
-        headers: [
-          {key: 'Cache-Control', value: 'public, max-age=31536000, immutable'},
-        ],
-      },
       {
         source: '/(.*)',
         headers: [
