@@ -42,7 +42,7 @@ const Hero: React.FC = () => {
               alt="Muhammad Rachman"
               width={160}
               height={160}
-              sizes="(max-width: 768px) 112px, 160px"
+              sizes="160px"
               className="w-full h-full object-cover"
               fetchPriority="high"
               priority

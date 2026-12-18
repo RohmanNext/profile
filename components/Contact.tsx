@@ -10,36 +10,51 @@ import {
   Linkedin,
   Globe,
 } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 import StatusAlert from "./StatusAlert";
 
-const contactSchema = z.object({
-  name: z.string().min(2, "Name is required"),
-  email: z.string().email("Invalid email address"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-});
+interface ContactErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
 
-type ContactFormValues = z.infer<typeof contactSchema>;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const validateContact = (values: {
+  name: string;
+  email: string;
+  message: string;
+}): ContactErrors => {
+  const nextErrors: ContactErrors = {};
+  if (values.name.trim().length < 2) {
+    nextErrors.name = "Name is required";
+  }
+  if (!EMAIL_PATTERN.test(values.email.trim())) {
+    nextErrors.email = "Invalid email address";
+  }
+  if (values.message.trim().length < 10) {
+    nextErrors.message = "Message must be at least 10 characters";
+  }
+  return nextErrors;
+};
 
 const Contact: React.FC = () => {
+  const [name, setName] = React.useState("");
+  const [email, setEmail] = React.useState("");
+  const [message, setMessage] = React.useState("");
+  const [errors, setErrors] = React.useState<ContactErrors>({});
   const [status, setStatus] = React.useState<{
     type: "success" | "error" | "warning";
     message: string;
   } | null>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
-  });
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const nextErrors = validateContact({ name, email, message });
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
 
-  const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
     setStatus(null);
 
@@ -47,7 +62,11 @@ const Contact: React.FC = () => {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+        }),
       });
       const result = await response.json().catch(() => ({}));
 
@@ -64,7 +83,10 @@ const Contact: React.FC = () => {
       }
 
       setStatus({ type: "success", message: "Success, message sent" });
-      reset();
+      setName("");
+      setEmail("");
+      setMessage("");
+      setErrors({});
     } catch {
       setStatus({
         type: "error",
@@ -107,7 +129,7 @@ const Contact: React.FC = () => {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={onSubmit} noValidate className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <label
@@ -118,16 +140,22 @@ const Contact: React.FC = () => {
                 </label>
                 <input
                   id="contact-name"
+                  name="name"
                   type="text"
                   autoComplete="name"
-                  {...register("name")}
+                  value={name}
+                  onChange={(e) => {
+                    const nextValue = e.target.value;
+                    setName(nextValue);
+                    if (errors.name && nextValue.trim().length >= 2) {
+                      setErrors((prev) => ({ ...prev, name: undefined }));
+                    }
+                  }}
                   placeholder="Your name"
                   className="w-full bg-[var(--bg-input)] border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-foreground/40 text-sm"
                 />
                 {errors.name && (
-                  <p className="text-xs text-red-500 ml-1">
-                    {errors.name.message}
-                  </p>
+                  <p className="text-xs text-red-500 ml-1">{errors.name}</p>
                 )}
               </div>
 
@@ -140,16 +168,22 @@ const Contact: React.FC = () => {
                 </label>
                 <input
                   id="contact-email"
+                  name="email"
                   type="email"
                   autoComplete="email"
-                  {...register("email")}
+                  value={email}
+                  onChange={(e) => {
+                    const nextValue = e.target.value;
+                    setEmail(nextValue);
+                    if (errors.email && EMAIL_PATTERN.test(nextValue.trim())) {
+                      setErrors((prev) => ({ ...prev, email: undefined }));
+                    }
+                  }}
                   placeholder="your@example.com"
                   className="w-full bg-[var(--bg-input)] border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-foreground/40 text-sm"
                 />
                 {errors.email && (
-                  <p className="text-xs text-red-500 ml-1">
-                    {errors.email.message}
-                  </p>
+                  <p className="text-xs text-red-500 ml-1">{errors.email}</p>
                 )}
               </div>
             </div>
@@ -163,15 +197,21 @@ const Contact: React.FC = () => {
               </label>
               <textarea
                 id="contact-message"
-                {...register("message")}
+                name="message"
+                value={message}
+                onChange={(e) => {
+                  const nextValue = e.target.value;
+                  setMessage(nextValue);
+                  if (errors.message && nextValue.trim().length >= 10) {
+                    setErrors((prev) => ({ ...prev, message: undefined }));
+                  }
+                }}
                 placeholder="Your message..."
                 rows={7}
                 className="w-full bg-[var(--bg-input)] border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none placeholder:text-foreground/40 text-sm"
               />
               {errors.message && (
-                <p className="text-xs text-red-500 ml-1">
-                  {errors.message.message}
-                </p>
+                <p className="text-xs text-red-500 ml-1">{errors.message}</p>
               )}
             </div>
 

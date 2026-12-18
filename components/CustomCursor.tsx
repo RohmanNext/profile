@@ -4,15 +4,21 @@ import React, { useEffect, useRef, useState } from "react";
 
 const CustomCursor: React.FC = () => {
   const spotlightRef = useRef<HTMLDivElement>(null);
+  const currentPosRef = useRef({ x: -100, y: -100 });
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(pointer: fine)");
-    if (!mediaQuery.matches) return;
+    if (
+      !window.matchMedia("(pointer: fine)").matches ||
+      !window.matchMedia("(hover: hover)").matches
+    ) {
+      return;
+    }
 
-    const bodyZoom = parseFloat(window.getComputedStyle(document.body).zoom || "1") || 1;
+    const bodyZoom =
+      parseFloat(window.getComputedStyle(document.body).zoom || "1") || 1;
     const target = { x: -100, y: -100 };
-    const current = { x: -100, y: -100 };
+    const current = currentPosRef.current;
     let rafId: number | null = null;
     let hasMoved = false;
     let visible = false;
@@ -82,17 +88,21 @@ const CustomCursor: React.FC = () => {
     };
   }, []);
 
+  if (!isVisible) return null;
+
   return (
     <div
       ref={spotlightRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 ${
-        isVisible ? "opacity-100" : "opacity-0"
-      }`}
-      style={{
-        background:
-          "radial-gradient(140px circle at var(--cursor-x, -100px) var(--cursor-y, -100px), color-mix(in srgb, var(--accent) 4.5%, transparent), transparent 65%)",
-      }}
+      className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 opacity-100"
+      style={
+        {
+          "--cursor-x": `${currentPosRef.current.x}px`,
+          "--cursor-y": `${currentPosRef.current.y}px`,
+          background:
+            "radial-gradient(140px circle at var(--cursor-x, -100px) var(--cursor-y, -100px), color-mix(in srgb, var(--accent) 4.5%, transparent), transparent 65%)",
+        } as React.CSSProperties
+      }
     />
   );
 };

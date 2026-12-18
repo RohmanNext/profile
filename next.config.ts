@@ -38,7 +38,7 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
-    optimizePackageImports: ['lucide-react', 'react-icons', 'motion'],
+    optimizePackageImports: ['lucide-react', 'react-icons'],
   },
   async headers() {
     return [
@@ -57,7 +57,6 @@ const nextConfig: NextConfig = {
     ];
   },
   output: 'standalone',
-  transpilePackages: ['motion'],
   turbopack: {}, // Silence Next.js 16 warning for existing webpack config
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
