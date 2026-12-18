@@ -195,7 +195,7 @@ const CVPage: React.FC = () => {
               <div>
                 {/* HEADER */}
                 <header className="text-center mb-6 pb-4 border-b border-gray-200">
-                  <h1 className="text-4xl font-bold uppercase tracking-wider text-gray-900">
+                  <h1 className="text-4xl font-semibold uppercase tracking-wider text-gray-900">
                     {HEADER.name}
                   </h1>
                   <p className="text-xl text-violet-700 font-medium mt-2 tracking-wide">
@@ -223,7 +223,7 @@ const CVPage: React.FC = () => {
 
                 {/* ABOUT ME */}
                 <section className="mt-8 mb-6">
-                  <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-violet-700 border-b border-gray-200 pb-2 mb-3">
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-violet-700 border-b border-gray-200 pb-2 mb-3">
                     About Me
                   </h2>
                   <p className="text-xs text-gray-700 leading-[1.8] text-justify">
@@ -233,7 +233,7 @@ const CVPage: React.FC = () => {
 
                 {/* SKILLS */}
                 <section className="mb-6">
-                  <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-violet-700 border-b border-gray-200 pb-2 mb-3">
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-violet-700 border-b border-gray-200 pb-2 mb-3">
                     Skills
                   </h2>
                   <div className="space-y-2.5">
@@ -252,7 +252,7 @@ const CVPage: React.FC = () => {
 
                 {/* WORK EXPERIENCE */}
                 <section>
-                  <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-violet-700 border-b border-gray-200 pb-2 mb-3">
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-violet-700 border-b border-gray-200 pb-2 mb-3">
                     Work Experience
                   </h2>
                   <div className="space-y-5">
@@ -260,7 +260,7 @@ const CVPage: React.FC = () => {
                       <div key={index}>
                         <div className="flex justify-between items-start">
                           <div>
-                            <h3 className="text-sm font-bold text-gray-900">
+                            <h3 className="text-sm font-semibold text-gray-900">
                               {exp.role}
                             </h3>
                             <p className="text-xs text-gray-600 mt-1">
@@ -268,7 +268,7 @@ const CVPage: React.FC = () => {
                             </p>
                           </div>
                           <div className="text-right shrink-0 ml-4">
-                            <p className="text-xs text-gray-700 font-bold">
+                            <p className="text-xs text-gray-700 font-semibold">
                               {exp.period}
                             </p>
                             <p className="text-[10px] text-gray-500 font-medium">
@@ -307,14 +307,14 @@ const CVPage: React.FC = () => {
               <div>
                 {/* PROJECTS */}
                 <section className="mb-8">
-                  <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-violet-700 border-b border-gray-200 pb-2 mb-4">
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-violet-700 border-b border-gray-200 pb-2 mb-4">
                     Projects
                   </h2>
                   <div className="space-y-4">
                     {CV_PROJECTS.map((project, idx) => (
                       <div key={idx}>
                         <div>
-                          <h3 className="text-xs font-bold text-gray-900">
+                          <h3 className="text-xs font-semibold text-gray-900">
                             {project.title}
                             {project.demoUrl && (
                               <a
@@ -342,7 +342,7 @@ const CVPage: React.FC = () => {
 
                 {/* EDUCATION AND TRAINING */}
                 <section className="mb-8">
-                  <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-violet-700 border-b border-gray-200 pb-2 mb-4">
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-violet-700 border-b border-gray-200 pb-2 mb-4">
                     Education and Training
                   </h2>
                   <div className="space-y-5">
@@ -350,7 +350,7 @@ const CVPage: React.FC = () => {
                       <div key={index}>
                         <div className="flex justify-between items-start">
                           <div>
-                            <h3 className="text-xs font-bold text-gray-900">
+                            <h3 className="text-xs font-semibold text-gray-900">
                               {edu.school}
                             </h3>
                             <p className="text-xs text-gray-600 mt-1">
@@ -360,7 +360,7 @@ const CVPage: React.FC = () => {
                               {edu.location}
                             </p>
                           </div>
-                          <p className="text-xs text-gray-700 font-bold shrink-0 ml-4">
+                          <p className="text-xs text-gray-700 font-semibold shrink-0 ml-4">
                             {edu.date}
                           </p>
                         </div>
@@ -371,7 +371,7 @@ const CVPage: React.FC = () => {
 
                 {/* ONLINE PROFILES */}
                 <section>
-                  <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-violet-700 border-b border-gray-200 pb-2 mb-4">
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-violet-700 border-b border-gray-200 pb-2 mb-4">
                     Online Profiles
                   </h2>
                   <div className="flex flex-col gap-y-2 mt-2">
