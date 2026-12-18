@@ -10,10 +10,12 @@ const CustomCursor: React.FC = () => {
     const mediaQuery = window.matchMedia("(pointer: fine)");
     if (!mediaQuery.matches) return;
 
+    const bodyZoom = parseFloat(window.getComputedStyle(document.body).zoom || "1") || 1;
     const target = { x: -100, y: -100 };
     const current = { x: -100, y: -100 };
     let rafId: number | null = null;
     let hasMoved = false;
+    let visible = false;
 
     const updatePosition = () => {
       const dx = target.x - current.x;
@@ -42,7 +44,6 @@ const CustomCursor: React.FC = () => {
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      const bodyZoom = parseFloat(window.getComputedStyle(document.body).zoom || "1") || 1;
       target.x = e.clientX / bodyZoom;
       target.y = e.clientY / bodyZoom;
 
@@ -52,7 +53,10 @@ const CustomCursor: React.FC = () => {
         hasMoved = true;
       }
 
-      setIsVisible(true);
+      if (!visible) {
+        visible = true;
+        setIsVisible(true);
+      }
 
       if (rafId === null) {
         rafId = window.requestAnimationFrame(updatePosition);
@@ -60,7 +64,10 @@ const CustomCursor: React.FC = () => {
     };
 
     const handleMouseLeave = () => {
-      setIsVisible(false);
+      if (visible) {
+        visible = false;
+        setIsVisible(false);
+      }
     };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });

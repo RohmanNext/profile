@@ -1,17 +1,8 @@
-"use client";
-
-import React, { useState } from "react";
-import dynamic from "next/dynamic";
-import { motion, AnimatePresence } from "motion/react";
+import React from "react";
 import { PROJECTS } from "../lib/object/constants";
-import { FiGithub, FiArrowUpRight, FiInfo } from "react-icons/fi";
-import { Project } from "../lib/types";
-
+import { Github, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-
-const ProjectDetailModal = dynamic(() => import("./ProjectDetailModal"), {
-  ssr: false,
-});
+import ProjectInfo from "./ProjectInfo";
 
 const PROJECT_ORDER = [
   "RobinCreator",
@@ -25,50 +16,40 @@ const PROJECT_ORDER = [
 ];
 
 const Projects: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const sortedProjects = [...PROJECTS]
+    .sort((a, b) => {
+      const indexA = PROJECT_ORDER.indexOf(a.title);
+      const indexB = PROJECT_ORDER.indexOf(b.title);
+      return (
+        (indexA === -1 ? Number.MAX_SAFE_INTEGER : indexA) -
+        (indexB === -1 ? Number.MAX_SAFE_INTEGER : indexB)
+      );
+    })
+    .slice(0, 8);
 
   return (
     <section className="section-padding !px-4 sm:!px-6 lg:!px-8 flex flex-col items-center pt-0">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        className="text-center space-y-4 mb-16"
-      >
+      <div className="text-center space-y-4 mb-16">
         <div className="space-y-2">
           <h2 className="text-2xl md:text-3xl font-medium text-foreground">
             Projects
           </h2>
           <div className="w-16 h-1 bg-primary/40 mx-auto rounded-full" />
         </div>
-      </motion.div>
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 max-w-7xl w-full">
-        {[...PROJECTS]
-          .sort((a, b) => {
-            const indexA = PROJECT_ORDER.indexOf(a.title);
-            const indexB = PROJECT_ORDER.indexOf(b.title);
-            return (
-              (indexA === -1 ? Number.MAX_SAFE_INTEGER : indexA) -
-              (indexB === -1 ? Number.MAX_SAFE_INTEGER : indexB)
-            );
-          })
-          .slice(0, 8)
-          .map((project, idx) => (
-          <motion.div
+        {sortedProjects.map((project, idx) => (
+          <div
             key={idx}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            whileHover={{ y: -6 }}
-            className="glass rounded-2xl overflow-hidden group flex flex-col"
+            className="glass rounded-2xl overflow-hidden group flex flex-col transition-transform duration-300 hover:-translate-y-1.5"
           >
             <div className="relative h-44 overflow-hidden">
               <Image
                 src={project.image}
                 alt={project.title}
                 fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                sizes="(max-width: 640px) 384px, (max-width: 1024px) 340px, 290px"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 referrerPolicy="no-referrer"
               />
@@ -82,7 +63,7 @@ const Projects: React.FC = () => {
                     aria-label={`View ${project.title} source code`}
                     className="p-2 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-colors"
                   >
-                    <FiGithub size={14} aria-hidden="true" />
+                    <Github size={14} aria-hidden="true" />
                   </a>
                 )}
                 <a
@@ -92,7 +73,7 @@ const Projects: React.FC = () => {
                   aria-label={`Visit ${project.title} live demo`}
                   className="p-2 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-colors"
                 >
-                  <FiArrowUpRight size={14} aria-hidden="true" />
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -131,7 +112,7 @@ const Projects: React.FC = () => {
                       aria-disabled="true"
                       className="flex items-center justify-center gap-1 px-1.5 py-1.5 bg-card rounded-full text-[9px] font-medium border border-border opacity-40 cursor-not-allowed"
                     >
-                      <FiGithub size={10} className="shrink-0" />
+                      <Github size={10} className="shrink-0" aria-hidden="true" />
                       Code
                     </button>
                   ) : (
@@ -141,7 +122,7 @@ const Projects: React.FC = () => {
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-1 px-1.5 py-1.5 bg-card hover:bg-muted rounded-full text-[9px] font-medium transition-all border border-border"
                     >
-                      <FiGithub size={10} className="shrink-0" />
+                      <Github size={10} className="shrink-0" aria-hidden="true" />
                       Code
                     </a>
                   )}
@@ -151,23 +132,17 @@ const Projects: React.FC = () => {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-1 px-1.5 py-1.5 bg-card hover:bg-muted rounded-full text-[9px] font-medium transition-all border border-border"
                   >
-                    <FiArrowUpRight size={10} className="shrink-0" />
+                    <ArrowUpRight size={10} className="shrink-0" aria-hidden="true" />
                     Visit
                   </a>
-                  <button
-                    onClick={() => setSelectedProject(project)}
-                    className="col-span-2 lg:col-span-1 flex items-center justify-center gap-1 px-1.5 py-1.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full text-[9px] font-medium transition-all shadow-xl shadow-primary/10 cursor-pointer"
-                  >
-                    <FiInfo size={10} className="shrink-0" />
-                    Info
-                  </button>
+                  <ProjectInfo projectTitle={project.title} />
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         ))}
 
-        {Array.from({ length: Math.max(0, 8 - PROJECTS.slice(0, 8).length) }).map(
+        {Array.from({ length: Math.max(0, 8 - sortedProjects.length) }).map(
           (_, idx) => (
             <div
               key={`empty-${idx}`}
@@ -177,14 +152,6 @@ const Projects: React.FC = () => {
           )
         )}
       </div>
-      <AnimatePresence>
-        {selectedProject && (
-          <ProjectDetailModal
-            project={selectedProject}
-            onClose={()=> setSelectedProject(null)}
-          />
-        )}
-      </AnimatePresence>
     </section>
   );
 };

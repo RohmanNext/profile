@@ -69,8 +69,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/next.png",
-        width: 800,
-        height: 800,
+        width: 960,
+        height: 1280,
         alt: "Muhammad Rachman – Fullstack Web Developer",
       },
     ],

@@ -1,20 +1,19 @@
 "use client";
 
 import React from "react";
-import { motion, AnimatePresence } from "motion/react";
 import {
-  FiMail,
-  FiPhone,
-  FiMapPin,
-  FiArrowRight,
-  FiGithub,
-  FiLinkedin,
-  FiGlobe,
-} from "react-icons/fi";
+  Mail,
+  Phone,
+  MapPin,
+  ArrowRight,
+  Github,
+  Linkedin,
+  Globe,
+} from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Alert, CloseButton } from "@heroui/react";
+import StatusAlert from "./StatusAlert";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -79,56 +78,28 @@ const Contact: React.FC = () => {
 
   return (
     <section className="section-padding min-h-screen flex flex-col items-center justify-center relative">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        className="text-center space-y-4 mb-12"
-      >
+      <div className="text-center space-y-4 mb-12">
         <div className="space-y-2">
           <h2 className="text-2xl md:text-4xl font-medium text-foreground">
             Contact
           </h2>
           <div className="w-16 h-1 bg-primary/40 mx-auto rounded-full" />
         </div>
-      </motion.div>
+      </div>
 
-      <AnimatePresence>
-        {status && (
-          <motion.div
-            initial={{ opacity: 0, y: -50 }}
-            animate={{ opacity: 1, y: 20 }}
-            exit={{ opacity: 0, y: -50 }}
-            className="fixed top-20 z-[110] w-full max-w-xs px-4"
-          >
-            <Alert
-              color="secondary"
-              className="shadow-lg bg-black/10 glass backdrop-blur-2xl"
-            >
-              <Alert.Indicator />
-              <Alert.Content>
-                <Alert.Title className="">
-                  {status.message}
-                </Alert.Title>
-              </Alert.Content>
-              <CloseButton
-                aria-label="Close notification"
-                onClick={() => setStatus(null)}
-                className={"bg-red-900/10 glass text-foreground"}
-              />
-            </Alert>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {status && (
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[110] w-full max-w-xs px-4">
+          <StatusAlert
+            message={status.message}
+            onClose={() => setStatus(null)}
+            className="bg-black/10 backdrop-blur-2xl"
+          />
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 max-w-4xl w-full">
         {/* Contact Form */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="lg:col-span-3 glass p-6 md:p-7 rounded-3xl space-y-5"
-        >
+        <div className="lg:col-span-3 glass p-6 md:p-7 rounded-3xl space-y-5">
           <div className="space-y-2 mb-6">
             <h3 className="text-xl font-medium tracking-tight">Send Message</h3>
             <p className="text-muted-foreground font-light text-xs">
@@ -209,23 +180,19 @@ const Contact: React.FC = () => {
               disabled={isSubmitting}
               className="flex items-center gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-full text-[11px] font-medium transition-all shadow-lg shadow-primary/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer w-full md:w-auto justify-center"
             >
-              <FiArrowRight
+              <ArrowRight
                 size={13}
+                aria-hidden="true"
                 className={isSubmitting ? "animate-pulse" : ""}
               />
               {isSubmitting ? "Sending..." : "Send Message"}
             </button>
           </form>
-        </motion.div>
+        </div>
 
         {/* Contact Info */}
         <div className="lg:col-span-2 space-y-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="glass p-8 rounded-3xl space-y-6"
-          >
+          <div className="glass p-8 rounded-3xl space-y-6">
             <h3 className="text-xl font-medium tracking-tight">
               Contact Information
             </h3>
@@ -233,7 +200,7 @@ const Contact: React.FC = () => {
             <div className="space-y-5">
               <div className="flex items-center gap-4 group">
                 <div className="p-3 bg-primary/10 rounded-full text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-500 shadow-inner shrink-0 cursor-pointer">
-                  <FiMail size={16} />
+                  <Mail size={16} aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-[9px] font-medium uppercase tracking-widest text-muted-foreground mb-0.5">
@@ -247,7 +214,7 @@ const Contact: React.FC = () => {
 
               <div className="flex items-center gap-4 group">
                 <div className="p-3 bg-primary/10 rounded-full text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-500 shadow-inner shrink-0 cursor-pointer">
-                  <FiPhone size={16} />
+                  <Phone size={16} aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-[9px] font-medium uppercase tracking-widest text-muted-foreground mb-0.5">
@@ -261,7 +228,7 @@ const Contact: React.FC = () => {
 
               <div className="flex items-center gap-4 group">
                 <div className="p-3 bg-primary/10 rounded-full text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-500 shadow-inner shrink-0 cursor-pointer">
-                  <FiMapPin size={16} />
+                  <MapPin size={16} aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-[9px] font-medium uppercase tracking-widest text-muted-foreground mb-0.5">
@@ -273,15 +240,9 @@ const Contact: React.FC = () => {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="glass p-8 rounded-3xl space-y-6"
-          >
+          <div className="glass p-8 rounded-3xl space-y-6">
             <h3 className="text-xl font-medium tracking-tight">
               Connect With Me
             </h3>
@@ -294,7 +255,7 @@ const Contact: React.FC = () => {
                 aria-label="GitHub Profile"
                 className="p-3 bg-card hover:bg-primary hover:text-primary-foreground rounded-full transition-all duration-500 border border-border shadow-xl"
               >
-                <FiGithub size={16} aria-hidden="true" />
+                <Github size={16} aria-hidden="true" />
               </a>
               <a
                 href="https://www.linkedin.com/in/muhammad-rachman-7b61b3276/"
@@ -303,7 +264,7 @@ const Contact: React.FC = () => {
                 aria-label="LinkedIn Profile"
                 className="p-3 bg-card hover:bg-primary hover:text-primary-foreground rounded-full transition-all duration-500 border border-border shadow-xl"
               >
-                <FiLinkedin size={16} aria-hidden="true" />
+                <Linkedin size={16} aria-hidden="true" />
               </a>
               <a
                 href="https://rohman-profile.vercel.app"
@@ -312,10 +273,10 @@ const Contact: React.FC = () => {
                 aria-label="Portfolio Website"
                 className="p-3 bg-card hover:bg-primary hover:text-primary-foreground rounded-full transition-all duration-500 border border-border shadow-xl"
               >
-                <FiGlobe size={16} aria-hidden="true" />
+                <Globe size={16} aria-hidden="true" />
               </a>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
