@@ -31,14 +31,14 @@ const Home: React.FC = () => {
               <Awards />
             </div>
 
-            <div id="skills" className="space-y-0 pt-8 defer-section">
+            <div id="skills" className="space-y-0 pt-8">
               <Skills />
             </div>
           </div>
 
           <div id="experience" className="pt-16">
             <div className="max-w-7xl mx-auto space-y-0">
-              <div className="defer-section">
+              <div>
                 <Experience />
               </div>
 
@@ -46,13 +46,13 @@ const Home: React.FC = () => {
                 <Projects />
               </div>
 
-              <div className="defer-section">
+              <div>
                 <Documentation />
               </div>
             </div>
           </div>
 
-          <div id="contact" className="pt-16 defer-section">
+          <div id="contact" className="pt-16">
             <Contact />
           </div>
         </main>

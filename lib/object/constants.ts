@@ -55,13 +55,13 @@ export const SKILLS: { category: string; items: Skill[] }[] = [
 
 export const PROJECTS: Project[] = [
   {
-    title: "Chill Movie",
+    title: "Flicks Movie",
     description:
-      "A high-fidelity Chill Movie featuring movie browsing, trailers, and a responsive user interface.",
+      "A high-fidelity Flicks Movie featuring movie browsing, trailers, and a responsive user interface.",
     image: "/images/movie-next.webp",
     tags: ["Testing Project", "Next.js", "Express.js"],
-    githubUrl: "https://github.com/RohmanNext/chill-movie",
-    demoUrl: "https://chill-movie.vercel.app/",
+    githubUrl: "https://github.com/RohmanNext/flicks-movie",
+    demoUrl: "https://flicks-movie.vercel.app/",
     testLogin: {
       user: {
         email: "user@user.com",
