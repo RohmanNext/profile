@@ -8,7 +8,7 @@ const PROJECT_ORDER = [
   "RobinCreator",
   "Rohman Shop",
   "Sleep Penginapan",
-  "Movie next",
+  "Chill Movie",
   "Triton Token",
   "Evently Cms",
   "Profile",

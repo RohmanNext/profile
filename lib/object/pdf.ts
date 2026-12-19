@@ -133,12 +133,12 @@ export const EXPERIENCES_2: Experience[] = [
 
 export const CV_PROJECTS: CvProject[] = [
   {
-    title: "Movie Next",
+    title: "Chill Movie",
     description:
       "Full-stack movie browsing platform with user authentication, subscription plans, wishlist, and admin dashboard. Includes OAuth login, payment integration, and role-based access control.",
     techStack: ["Next.js", "Express.js", "Prisma", "PostgreSQL", "TypeScript", "Zustand", "Tailwind CSS", "JWT", "Nodemailer"],
-    demoUrl: "https://hallo-4672.my.id",
-    githubUrl: "https://github.com/RohmanNext/movie-next",
+    demoUrl: "https://chill-movie.vercel.app/",
+    githubUrl: "https://github.com/RohmanNext/chill-movie",
   },
   {
     title: "Evently CMS",
@@ -161,7 +161,7 @@ export const CV_PROJECTS: CvProject[] = [
     description:
       "Hotel booking and management system with accommodation reservations, coupon management, reporting, and multi-role dashboard. Features search, filtering, and payment integration.",
     techStack: ["Next.js", "Express.js", "Prisma", "PostgreSQL", "TypeScript", "Zustand", "Tailwind CSS"],
-    demoUrl: "https://486-penginapan.my.id",
+    demoUrl: "https://sleep-penginapan.vercel.app/",
     githubUrl: "https://github.com/RohmanNext/sleep-penginapan",
   },
 ];

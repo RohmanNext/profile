@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import HydrationWrapper from "../components/HydrationWrapper";
-import CustomCursor from "../components/CustomCursor";
+import CursorLoader from "../components/CursorLoader";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -144,7 +144,7 @@ const RootLayout: React.FC<Readonly<{ children: React.ReactNode }>> = ({
         suppressHydrationWarning
       >
         <HydrationWrapper>
-          <CustomCursor />
+          <CursorLoader />
           {children}
         </HydrationWrapper>
       </body>
