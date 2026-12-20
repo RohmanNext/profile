@@ -135,7 +135,7 @@ export const CV_PROJECTS: CvProject[] = [
   {
     title: "Rohman Shop",
     description:
-      "Modern e-commerce web application with product catalog, search functionality, shopping cart, checkout flow, and order/product management API.",
+      "Modern ecommerce web application with product catalog, search functionality, shopping cart, checkout flow, and order/product management API.",
     techStack: ["Next.js", "Express.js", "Node.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     demoUrl: "https://rohman-shop.vercel.app/",
     githubUrl: "https://github.com/RohmanNext/rohman-shop",
@@ -143,7 +143,7 @@ export const CV_PROJECTS: CvProject[] = [
   {
     title: "Flicks Movie",
     description:
-      "Full-stack movie browsing platform with user authentication, subscription plans, wishlist, and admin dashboard. Includes OAuth login, payment integration, and role-based access control.",
+      "Fullstack movie browsing platform with user authentication, subscription plans, wishlist, and admin dashboard. Includes OAuth login, payment integration, and role based access control.",
     techStack: ["Next.js", "Express.js", "Prisma", "PostgreSQL", "TypeScript", "Zustand", "Tailwind CSS", "JWT", "Nodemailer"],
     demoUrl: "https://flicks-movie.vercel.app/",
     githubUrl: "https://github.com/RohmanNext/flicks-movie",
@@ -151,7 +151,7 @@ export const CV_PROJECTS: CvProject[] = [
   {
     title: "Sleep Penginapan",
     description:
-      "Hotel booking and management system with accommodation reservations, coupon management, reporting, and multi-role dashboard. Features search, filtering, and payment integration.",
+      "Hotel booking and management system with accommodation reservations, coupon management, reporting, and multiple role dashboard. Features search, filtering, and payment integration.",
     techStack: ["Next.js", "Express.js", "Prisma", "PostgreSQL", "TypeScript", "Zustand", "Tailwind CSS"],
     demoUrl: "https://sleep-penginapan.vercel.app/",
     githubUrl: "https://github.com/RohmanNext/sleep-penginapan",
@@ -159,7 +159,7 @@ export const CV_PROJECTS: CvProject[] = [
   {
     title: "Evently CMS",
     description:
-      "Event management platform with CMS-powered content, analytics dashboard using Umami API, event exploration with search and filtering, and responsive design.",
+      "Event management platform with dynamic CMS content, analytics dashboard using Umami API, event exploration with search and filtering, and responsive design.",
     techStack: ["Next.js", "Contentful CMS", "TypeScript", "Tailwind CSS", "Recharts", "React Hook Form", "Zod"],
     demoUrl: "https://evently-cms.vercel.app",
     githubUrl: "https://github.com/RohmanNext/EventlyCms",
