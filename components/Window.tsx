@@ -21,13 +21,13 @@ const Window: React.FC<WindowProps> = ({ isOpen, onClose }) => {
       aria-modal="true"
       aria-labelledby="theme-settings-title"
       onClick={onClose}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-background/80 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-background/80 backdrop-blur-sm"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="glass w-full max-w-sm p-5 sm:p-6 rounded-3xl shadow-2xl border border-border"
+        className="glass w-full max-w-sm max-h-[calc(100dvh-1.5rem)] overflow-y-auto p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-2xl border border-border"
       >
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-5 sm:mb-6">
           <h2
             id="theme-settings-title"
             className="text-base sm:text-lg font-medium tracking-tight text-foreground"
@@ -44,14 +44,14 @@ const Window: React.FC<WindowProps> = ({ isOpen, onClose }) => {
           </button>
         </div>
 
-        <div className="space-y-2.5">
-          <p className="text-muted-foreground text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-medium pl-1">
+        <div className="space-y-2 sm:space-y-2.5">
+          <p className="text-muted-foreground text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] font-medium pl-1">
             Theme
           </p>
           <div
             role="group"
             aria-label="Theme"
-            className="grid grid-cols-3 gap-1 p-1 bg-background/60 rounded-full border border-border"
+            className="grid grid-cols-3 gap-0.5 sm:gap-1 p-1 bg-background/60 rounded-full border border-border"
           >
             {[
               { id: "light" as const, label: "White", icon: Sun },
@@ -65,7 +65,7 @@ const Window: React.FC<WindowProps> = ({ isOpen, onClose }) => {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setTheme(item.id)}
-                  className={`flex items-center justify-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-full transition-all duration-300 font-medium text-[10px] sm:text-[11px] md:text-xs tracking-wider uppercase cursor-pointer ${
+                  className={`flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 py-2 sm:px-3.5 sm:py-2 rounded-full transition-all duration-300 font-medium text-[9.5px] sm:text-[11px] md:text-xs tracking-wide sm:tracking-wider uppercase whitespace-nowrap cursor-pointer ${
                     isActive
                       ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
                       : "text-muted-foreground hover:bg-default hover:text-foreground"
