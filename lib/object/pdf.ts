@@ -133,6 +133,14 @@ export const EXPERIENCES_2: Experience[] = [
 
 export const CV_PROJECTS: CvProject[] = [
   {
+    title: "Rohman Shop",
+    description:
+      "Modern e-commerce web application with product catalog, search functionality, shopping cart, checkout flow, and order/product management API.",
+    techStack: ["Next.js", "Express.js", "Node.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    demoUrl: "https://rohman-shop.vercel.app/",
+    githubUrl: "https://github.com/RohmanNext/rohman-shop",
+  },
+  {
     title: "Flicks Movie",
     description:
       "Full-stack movie browsing platform with user authentication, subscription plans, wishlist, and admin dashboard. Includes OAuth login, payment integration, and role-based access control.",
@@ -141,28 +149,20 @@ export const CV_PROJECTS: CvProject[] = [
     githubUrl: "https://github.com/RohmanNext/flicks-movie",
   },
   {
-    title: "Evently CMS",
-    description:
-      "Event management platform with CMS-powered content, analytics dashboard using Umami API, event exploration with search and filtering, and responsive design.",
-    techStack: ["Next.js", "Contentful CMS", "TypeScript", "Tailwind CSS", "Recharts", "React Hook Form", "Zod"],
-    demoUrl: "https://evently-cms.vercel.app",
-    githubUrl: "https://github.com/RohmanNext/EventlyCms",
-  },
-  {
-    title: "To Do App",
-    description:
-      "Modern task management application with priority levels, date tracking, daily task completion status, and responsive Ui with animations.",
-    techStack: ["React.js", "Vite", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    demoUrl: "https://rohman-to-do.vercel.app",
-    githubUrl: "https://github.com/RohmanNext/ToDo",
-  },
-  {
     title: "Sleep Penginapan",
     description:
       "Hotel booking and management system with accommodation reservations, coupon management, reporting, and multi-role dashboard. Features search, filtering, and payment integration.",
     techStack: ["Next.js", "Express.js", "Prisma", "PostgreSQL", "TypeScript", "Zustand", "Tailwind CSS"],
     demoUrl: "https://sleep-penginapan.vercel.app/",
     githubUrl: "https://github.com/RohmanNext/sleep-penginapan",
+  },
+  {
+    title: "Evently CMS",
+    description:
+      "Event management platform with CMS-powered content, analytics dashboard using Umami API, event exploration with search and filtering, and responsive design.",
+    techStack: ["Next.js", "Contentful CMS", "TypeScript", "Tailwind CSS", "Recharts", "React Hook Form", "Zod"],
+    demoUrl: "https://evently-cms.vercel.app",
+    githubUrl: "https://github.com/RohmanNext/EventlyCms",
   },
 ];
 
