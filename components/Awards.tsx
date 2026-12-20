@@ -1,7 +1,7 @@
 import React from "react";
+import { ArrowUpRight } from "lucide-react";
 import { AWARDS } from "../lib/object/constants";
 import LazyImage from "./LazyImage";
-import AwardTrigger from "./AwardTrigger";
 
 const Awards: React.FC = () => {
   return (
@@ -35,7 +35,15 @@ const Awards: React.FC = () => {
               <h3 className="font-medium text-sm tracking-tight">
                 {award.title}
               </h3>
-              <AwardTrigger />
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="inline-flex items-center gap-1.5 bg-card/50 text-muted-foreground/70 px-4 py-2 rounded-full text-[11px] font-medium border border-border cursor-not-allowed"
+              >
+                <ArrowUpRight size={13} aria-hidden="true" />
+                View File
+              </button>
             </div>
           </div>
         ))}
