@@ -421,6 +421,16 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/RohmanNext/rohman-shop",
     demoUrl: "https://rohman-shop.vercel.app/",
     disableCode: true,
+    testLogin: {
+      user: {
+        email: "user@user.com",
+        password: "user123",
+      },
+      admin: {
+        email: "admin@admin.com",
+        password: "admin123",
+      },
+    },
     features: {
       fe: [
         "Product Catalog",
@@ -429,7 +439,12 @@ export const PROJECTS: Project[] = [
         "Checkout Flow",
         "Responsive Storefront UI",
       ],
-      be: ["Express API", "Order Management", "Product Management"],
+      be: [
+        "Express API",
+        "Order Management",
+        "Product Management",
+        "JSON Data",
+      ],
       allLib: [
         {
           title: "Frontend",
@@ -437,7 +452,7 @@ export const PROJECTS: Project[] = [
         },
         {
           title: "Backend",
-          items: ["Express", "Node.js"],
+          items: ["Express", "Node.js", "JSON Data"],
         },
         {
           title: "Development",

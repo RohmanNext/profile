@@ -135,8 +135,8 @@ export const CV_PROJECTS: CvProject[] = [
   {
     title: "Rohman Shop",
     description:
-      "Modern ecommerce web application with product catalog, search functionality, shopping cart, checkout flow, and order/product management API.",
-    techStack: ["Next.js", "Express.js", "Node.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      "Modern ecommerce web application with product catalog, search functionality, shopping cart, checkout flow, and order/product management API using JSON data.",
+    techStack: ["Next.js", "Express.js", "Node.js", "JSON Data", "TypeScript", "Tailwind CSS", "Framer Motion"],
     demoUrl: "https://rohman-shop.vercel.app/",
     githubUrl: "https://github.com/RohmanNext/rohman-shop",
   },
