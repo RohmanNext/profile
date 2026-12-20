@@ -39,7 +39,7 @@ const Awards: React.FC = () => {
                 type="button"
                 disabled
                 aria-disabled="true"
-                className="inline-flex items-center gap-1.5 bg-card/50 text-muted-foreground/70 px-4 py-2 rounded-full text-[11px] font-medium border border-border cursor-not-allowed"
+                className="inline-flex items-center gap-1.5 bg-transparent text-muted-foreground/70 px-4 py-2 rounded-full text-[11px] font-medium border border-dashed border-muted-foreground/30 cursor-not-allowed"
               >
                 <ArrowUpRight size={13} aria-hidden="true" />
                 View File

@@ -108,7 +108,7 @@ const Projects: React.FC = () => {
                       type="button"
                       disabled
                       aria-disabled="true"
-                      className="flex items-center justify-center gap-1 px-1.5 py-1.5 bg-card rounded-full text-[9px] font-medium border border-border opacity-40 cursor-not-allowed"
+                      className="flex items-center justify-center gap-1 px-1.5 py-1.5 bg-transparent text-muted-foreground/70 rounded-full text-[9px] font-medium border border-dashed border-muted-foreground/30 cursor-not-allowed"
                     >
                       <Github size={10} className="shrink-0" aria-hidden="true" />
                       Code
