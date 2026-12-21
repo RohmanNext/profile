@@ -38,11 +38,11 @@ const Hero: React.FC = () => {
           <div className="absolute inset-0 rounded-full border-2 border-primary" />
           <div className="absolute inset-1 rounded-full overflow-hidden bg-card">
             <Image
-              src="/avatar.webp"
+              src="/next.png"
               alt="Muhammad Rachman"
-              width={160}
-              height={160}
-              sizes="160px"
+              width={960}
+              height={1280}
+              sizes="(max-width: 768px) 112px, 160px"
               className="w-full h-full object-cover"
               decoding="sync"
               fetchPriority="high"
