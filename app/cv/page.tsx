@@ -28,7 +28,44 @@ const CVPage: React.FC = () => {
   const downloadPDF = useCallback(async () => {
     if (!page1Ref.current || !page2Ref.current) return;
 
+    const captureHost = document.createElement("div");
+    captureHost.className = document.body.className;
+    captureHost.setAttribute("aria-hidden", "true");
+    Object.assign(captureHost.style, {
+      position: "fixed",
+      left: "-10000px",
+      top: "0",
+      zoom: "1",
+      margin: "0",
+      padding: "0",
+      pointerEvents: "none",
+      background: "#ffffff",
+    });
+
     try {
+      document.documentElement.appendChild(captureHost);
+
+      const renderNode = async (source: HTMLDivElement) => {
+        const clone = source.cloneNode(true) as HTMLDivElement;
+        clone.style.boxShadow = "none";
+        clone.style.border = "none";
+        clone.style.margin = "0";
+        captureHost.innerHTML = "";
+        captureHost.appendChild(clone);
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        return domToPng(clone, {
+          scale: 2,
+          width: clone.offsetWidth,
+          height: clone.offsetHeight,
+          backgroundColor: "#ffffff",
+          style: {
+            boxShadow: "none",
+            border: "none",
+            margin: "0",
+          },
+        });
+      };
+
       const pdf = new jsPDF({
         orientation: "portrait",
         unit: "mm",
@@ -38,34 +75,10 @@ const CVPage: React.FC = () => {
 
       const pageW = 210;
       const pageH = 297;
-      const width = page1Ref.current.offsetWidth;
-      const height = page1Ref.current.offsetHeight;
 
-      // Render Page 1 to PNG with explicit dimensions
-      const p1Url = await domToPng(page1Ref.current, {
-        scale: 2,
-        width,
-        height,
-        backgroundColor: "#ffffff",
-        style: {
-          boxShadow: "none",
-          border: "none",
-          margin: "0",
-        },
-      });
-
-      // Render Page 2 to PNG with explicit dimensions
-      const p2Url = await domToPng(page2Ref.current, {
-        scale: 2,
-        width: page2Ref.current.offsetWidth,
-        height: page2Ref.current.offsetHeight,
-        backgroundColor: "#ffffff",
-        style: {
-          boxShadow: "none",
-          border: "none",
-          margin: "0",
-        },
-      });
+      // Render Page 1 and Page 2 from offscreen zoom-1 clones (live UI stays untouched)
+      const p1Url = await renderNode(page1Ref.current);
+      const p2Url = await renderNode(page2Ref.current);
 
       // ─── PAGE 1: ATS Text stream (hidden behind image) ───
       pdf.setFont("helvetica", "normal");
@@ -152,6 +165,8 @@ const CVPage: React.FC = () => {
       pdf.save("Muhammad_Rachman_Cv.pdf");
     } catch (error) {
       console.error("Failed to generate PDF:", error);
+    } finally {
+      captureHost.remove();
     }
   }, []);
 
@@ -203,19 +218,19 @@ const CVPage: React.FC = () => {
                   </p>
 
                   <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-6 text-xs text-gray-600">
-                    <span className="flex items-center gap-2">
-                      <FaMapMarkerAlt className="text-violet-600/80" size={12} />
+                    <span className="flex items-center gap-2 whitespace-nowrap">
+                      <FaMapMarkerAlt className="text-violet-600/80 shrink-0" size={12} />
                       {HEADER.location}
                     </span>
-                    <span className="flex items-center gap-2">
-                      <FaPhone className="text-violet-600/80" size={12} />
+                    <span className="flex items-center gap-2 whitespace-nowrap">
+                      <FaPhone className="text-violet-600/80 shrink-0" size={12} />
                       {HEADER.phone}
                     </span>
                     <a
                       href={`mailto:${HEADER.email}`}
-                      className="flex items-center gap-2 hover:text-violet-700 transition-colors"
+                      className="flex items-center gap-2 whitespace-nowrap hover:text-violet-700 transition-colors"
                     >
-                      <FaEnvelope className="text-violet-600/80" size={12} />
+                      <FaEnvelope className="text-violet-600/80 shrink-0" size={12} />
                       {HEADER.email}
                     </a>
                   </div>
@@ -258,20 +273,20 @@ const CVPage: React.FC = () => {
                   <div className="space-y-5">
                     {EXPERIENCES_2.map((exp, index) => (
                       <div key={index}>
-                        <div className="flex justify-between items-start">
-                          <div>
+                        <div className="flex justify-between items-start gap-4">
+                          <div className="min-w-0 flex-1">
                             <h3 className="text-sm font-semibold text-gray-900">
                               {exp.role}
                             </h3>
-                            <p className="text-xs text-gray-600 mt-1">
+                            <p className="text-xs text-gray-600 mt-1 leading-normal">
                               {exp.company} — {exp.location}
                             </p>
                           </div>
-                          <div className="text-right shrink-0 ml-4">
-                            <p className="text-xs text-gray-700 font-semibold">
+                          <div className="text-right shrink-0">
+                            <p className="text-xs text-gray-700 font-semibold whitespace-nowrap">
                               {exp.period}
                             </p>
-                            <p className="text-[10px] text-gray-500 font-medium">
+                            <p className="text-[10px] text-gray-500 font-medium whitespace-nowrap mt-0.5">
                               {exp.duration}
                             </p>
                           </div>
@@ -348,19 +363,19 @@ const CVPage: React.FC = () => {
                   <div className="space-y-5">
                     {EDUCATION_LIST.map((edu, index) => (
                       <div key={index}>
-                        <div className="flex justify-between items-start">
-                          <div>
+                        <div className="flex justify-between items-start gap-4">
+                          <div className="min-w-0 flex-1">
                             <h3 className="text-xs font-semibold text-gray-900">
                               {edu.school}
                             </h3>
-                            <p className="text-xs text-gray-600 mt-1">
+                            <p className="text-xs text-gray-600 mt-1 leading-normal">
                               {edu.major}
                             </p>
                             <p className="text-[10px] text-gray-600 mt-1 whitespace-nowrap">
                               {edu.location}
                             </p>
                           </div>
-                          <p className="text-xs text-gray-700 font-semibold shrink-0 ml-4">
+                          <p className="text-xs text-gray-700 font-semibold shrink-0 whitespace-nowrap">
                             {edu.date}
                           </p>
                         </div>
