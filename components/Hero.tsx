@@ -47,6 +47,7 @@ const Hero: React.FC = () => {
               decoding="sync"
               fetchPriority="high"
               priority
+              unoptimized
             />
           </div>
         </div>
