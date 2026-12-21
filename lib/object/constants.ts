@@ -23,7 +23,7 @@ export const SKILLS: { category: string; items: Skill[] }[] = [
     category: "Backend, Database & Cloud",
     items: [
       { name: "Node.js", icon: "JS", experience: "4+ Yr" },
-      { name: "Express", icon: "ex", experience: "1+ Yr" },
+      { name: "Express.js", icon: "ex", experience: "1+ Yr" },
       { name: "Prisma", icon: "P", experience: "1+ Yr" },
       { name: "RESTful API", icon: "API", experience: "1+ Yr" },
       { name: "Microservices", icon: "Mc", experience: "Beginner" },
@@ -152,7 +152,7 @@ export const PROJECTS: Project[] = [
         {
           title: "Backend",
           items: [
-            "Express",
+            "Express.js",
             "Multer",
             "Prisma",
             "PostgreSQL",
@@ -287,7 +287,7 @@ export const PROJECTS: Project[] = [
         {
           title: "Backend",
           items: [
-            "Express",
+            "Express.js",
             "Prisma",
             "PostgreSQL",
             "Jwt",
@@ -440,7 +440,6 @@ export const PROJECTS: Project[] = [
         "Responsive Storefront UI",
       ],
       be: [
-        "Express API",
         "Order Management",
         "Product Management",
         "JSON Data",
@@ -452,7 +451,7 @@ export const PROJECTS: Project[] = [
         },
         {
           title: "Backend",
-          items: ["Express", "Node.js", "JSON Data"],
+          items: ["Express.js", "Node.js", "JSON Data"],
         },
         {
           title: "Development",
@@ -479,7 +478,6 @@ export const PROJECTS: Project[] = [
         "Your Token",
       ],
       be: [
-        "Express",
         "Prisma",
         "Supabase PostgreSQL",
         "Solidity Compiler",
@@ -492,7 +490,7 @@ export const PROJECTS: Project[] = [
         },
         {
           title: "Backend",
-          items: ["Express", "Prisma", "PostgreSQL", "Solc", "OpenZeppelin"],
+          items: ["Express.js", "Prisma", "PostgreSQL", "Solc", "OpenZeppelin"],
         },
         {
           title: "Development",
