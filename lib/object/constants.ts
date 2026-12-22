@@ -147,6 +147,7 @@ export const PROJECTS: Project[] = [
             "React Icon",
             "TailwindCss",
             "Sonner",
+            "Motion",
           ],
         },
         {
@@ -392,9 +393,9 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://rohman-to-do.vercel.app/",
     features: {
       fe: [
-        "User -> Product Designer",
+        "User → Product Designer",
         "Level Task (Low, Medium, High)",
-        "Tanggal -> Mulai Task (Terlambat, Masih Proses)",
+        "Tanggal → Mulai Task (Terlambat, Masih Proses)",
         "Tanggal Hari Ini",
         "ToDo Harian (Belum Selesai, Selesai)",
         "Hapus ToDo",
@@ -403,7 +404,7 @@ export const PROJECTS: Project[] = [
       allLib: [
         {
           title: "Frontend",
-          items: ["React.js", "Vite", "TailwindCss 4", "React Icons", "Motion"],
+          items: ["React.js", "TailwindCss 4", "React Icons", "Motion"],
         },
         {
           title: "Development",
@@ -447,7 +448,7 @@ export const PROJECTS: Project[] = [
       allLib: [
         {
           title: "Frontend",
-          items: ["Next.js", "React", "Tailwind CSS", "Motion", "Lucide React"],
+          items: ["Next.js", "React", "Tailwind CSS", "Lucide React"],
         },
         {
           title: "Backend",
@@ -526,7 +527,6 @@ export const PROJECTS: Project[] = [
             "Tailwind CSS",
             "Hero UI",
             "Zustand",
-            "Motion",
           ],
         },
         {
@@ -560,7 +560,7 @@ export const PROJECTS: Project[] = [
       allLib: [
         {
           title: "Frontend",
-          items: ["Next.js", "React", "Tailwind CSS", "Viem", "Motion"],
+          items: ["Next.js", "React", "Tailwind CSS", "Viem"],
         },
         {
           title: "Development",
